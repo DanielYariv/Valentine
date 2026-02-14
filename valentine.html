@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>❤️ בשבילך</title>
+    <style>
+      :root {
+        --bg1: #ff9a9e;
+        --bg2: #fad0c4;
+        --card: #ffffffee;
+        --accent: #e63946;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+        overflow: hidden;
+      }
+      .card {
+        width: min(92vw, 420px);
+        background: var(--card);
+        border-radius: 20px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+        padding: 22px 18px;
+        text-align: center;
+        backdrop-filter: blur(8px);
+      }
+      h1 {
+        margin: 8px 0 6px;
+        font-size: 26px;
+        color: var(--accent);
+      }
+      p {
+        margin: 10px 0;
+        font-size: 16px;
+        line-height: 1.55;
+        color: #222;
+      }
+      .btn {
+        width: 100%;
+        border: 0;
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 16px;
+        background: var(--accent);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(230, 57, 70, 0.35);
+        transition: transform 0.05s ease;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .pill {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid #eee;
+        margin: 12px 0 0;
+        font-weight: 700;
+      }
+      .hidden {
+        display: none;
+      }
+      .note {
+        font-size: 13px;
+        opacity: 0.75;
+        margin-top: 12px;
+      }
+      .heart {
+        position: fixed;
+        top: -30px;
+        font-size: 22px;
+        animation: fall linear forwards;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+        user-select: none;
+        pointer-events: none;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0.95;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div id="screen1">
+        <div style="font-size: 34px">💌</div>
+        <h1>אהובה שלי</h1>
+        <p>
+          הכנתי לך משהו קטן ליום האהבה 😊<br />
+          לחצי על הכפתור…
+        </p>
+        <button class="btn" id="openBtn">פתחי הפתעה ❤️</button>
+        <div class="note">* נוצר במיוחד בשבילך שוקי שלי היקרה</div>
+      </div>
+
+      <div id="screen2" class="hidden">
+        <div style="font-size: 34px">❤️</div>
+        <h1 id="title2">שוקי שלי</h1>
+
+        <p id="msg"></p>
+
+        <div class="pill" id="weddingCountdown"></div>
+
+        <p style="margin-top: 14px">💐 <b>מחכה לך הפתעה מחוץ לדלת</b><br /></p>
+
+        <button class="btn" id="kissBtn">קבלי נשיקה 💋</button>
+        <div class="note" id="kissNote" style="min-height: 18px"></div>
+      </div>
+    </div>
+
+    <script>
+      // === תעדכן פה רק אם בא לך ===
+      const herName = "שוקי שלי";
+      const yourName = "דניאל";
+      const weddingDate = "2026-05-08";
+      // =============================
+
+      const screen1 = document.getElementById("screen1");
+      const screen2 = document.getElementById("screen2");
+      const openBtn = document.getElementById("openBtn");
+      const kissBtn = document.getElementById("kissBtn");
+      const kissNote = document.getElementById("kissNote");
+
+      document.getElementById("title2").textContent = `❤️ ${herName} ❤️`;
+      document.getElementById("msg").innerHTML =
+        `אני אוהב אותך <b>הכי בעולם</b>.<br/>— ${yourName}`;
+
+      function weddingCountdownText() {
+        const target = new Date(weddingDate + "T00:00:00");
+        const now = new Date();
+        const diff = target - now;
+
+        if (diff <= 0) return "היום זה היום שלנו! 🤍💍";
+
+        const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+        return `💍 החתונה שלנו ב־08.05.26 · נשארו ${days} ימים`;
+      }
+
+      document.getElementById("weddingCountdown").textContent =
+        weddingCountdownText();
+
+      function heartsBurst(count = 18) {
+        const emojis = ["❤️", "💖", "💘", "💗", "💕"];
+        for (let i = 0; i < count; i++) {
+          const h = document.createElement("div");
+          h.className = "heart";
+          h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          h.style.left = Math.random() * 100 + "vw";
+          h.style.animationDuration = 3 + Math.random() * 3 + "s";
+          h.style.opacity = 0.6 + Math.random() * 0.4;
+          h.style.fontSize = 18 + Math.random() * 18 + "px";
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 6500);
+        }
+      }
+
+      openBtn.addEventListener("click", () => {
+        screen1.classList.add("hidden");
+        screen2.classList.remove("hidden");
+        heartsBurst(28);
+        if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+      });
+
+      const kissLines = [
+        "עוד נשיקה? ברור 💋",
+        "את שלי ❤️",
+        "ואני שלך ❤️",
+        "ושנינו של צ'ארלי ❤️",
+        "אני אוהב אותך ❤️",
+        "לנצח נצחים ❤️",
+        "ומחכה כבר להתחתן איתך ❤️",
+      ];
+      let kissIdx = 0;
+
+      kissBtn.addEventListener("click", () => {
+        heartsBurst(14);
+        kissNote.textContent = kissLines[kissIdx % kissLines.length];
+        kissIdx++;
+        if (navigator.vibrate) navigator.vibrate([40]);
+      });
+    </script>
+  </body>
+</html>
